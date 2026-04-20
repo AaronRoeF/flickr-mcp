@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+.env.local
+!.env.example
+*-tokens.json
+*.tsbuildinfo
+.DS_Store
