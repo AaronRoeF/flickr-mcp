@@ -102,7 +102,14 @@ export class FlickrApiClient {
     const headers = this.oauth.toHeader(
       this.oauth.authorize(requestData, token || undefined)
     );
-    const queryString = new URLSearchParams(extraParams).toString();
+    // Only add non-oauth params to query string — oauth_* params go in the header only
+    const queryParams: Record<string, string> = {};
+    for (const [key, value] of Object.entries(extraParams)) {
+      if (!key.startsWith('oauth_')) {
+        queryParams[key] = value;
+      }
+    }
+    const queryString = new URLSearchParams(queryParams).toString();
     const fullUrl = queryString ? `${url}?${queryString}` : url;
     const response = await fetch(fullUrl, {
       headers: headers as unknown as HeadersInit,
